@@ -1,0 +1,1949 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>Exmind Commerce — Marketplace by Exmind Digital</title>
+  <meta name="description" content="Exmind Commerce adalah marketplace resmi dari Exmind Digital. Temukan produk digital, layanan, dan kebutuhan bisnis dalam satu ekosistem." />
+
+  <style>
+    :root{
+      --bg:#070b14;
+      --panel: rgba(255,255,255,.06);
+      --panel2: rgba(255,255,255,.08);
+      --line: rgba(255,255,255,.10);
+      --text:#eaf0ff;
+      --muted: rgba(234,240,255,.72);
+      --muted2: rgba(234,240,255,.55);
+      --brand:#7c3aed;
+      --brand2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 18px 50px rgba(0,0,0,.55);
+      --r: 18px;
+      --r2: 22px;
+      --max: 1180px;
+      --glass: blur(16px);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 10%, rgba(124,58,237,.25), transparent 55%),
+        radial-gradient(900px 600px at 90% 25%, rgba(34,197,94,.14), transparent 60%),
+        radial-gradient(900px 700px at 55% 110%, rgba(59,130,246,.12), transparent 60%),
+        linear-gradient(180deg, #050713 0%, #070b14 55%, #050713 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit;text-decoration:none}
+    button{font-family:inherit}
+    .wrap{max-width:var(--max); margin:0 auto; padding:0 18px}
+    .hide{display:none !important}
+    .row{display:flex; gap:14px; align-items:center}
+    .col{display:flex; flex-direction:column; gap:10px}
+
+    /* NAV */
+    .nav{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: var(--glass);
+      -webkit-backdrop-filter: var(--glass);
+      background: rgba(5,7,19,.65);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .bar{
+      height:70px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:10px;
+      min-width: 180px;
+    }
+    .logo{
+      width:38px;height:38px;border-radius:12px;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,.35), transparent 45%),
+                  linear-gradient(135deg, rgba(124,58,237,1), rgba(34,197,94,1));
+      box-shadow: 0 18px 40px rgba(124,58,237,.18);
+      border: 1px solid rgba(255,255,255,.18);
+    }
+    .brand .t{
+      display:flex; flex-direction:column; line-height:1.1;
+    }
+    .brand .t b{font-size:14px; letter-spacing:.3px}
+    .brand .t span{font-size:12px; color:var(--muted2)}
+    .navlinks{
+      display:flex; gap:14px; align-items:center;
+    }
+    .navlinks a{
+      padding:10px 12px;
+      border-radius: 12px;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: .18s ease;
+      font-size: 13px;
+      white-space:nowrap;
+    }
+    .navlinks a:hover{
+      color: var(--text);
+      border-color: rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+    }
+
+    .search{
+      flex: 1;
+      display:flex; gap:10px; align-items:center;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.10);
+      max-width: 520px;
+      min-width: 240px;
+    }
+    .search input{
+      width:100%;
+      border:0; outline:0;
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+    }
+    .search input::placeholder{color: rgba(234,240,255,.45)}
+    .pill{
+      padding:8px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      cursor:pointer;
+      transition:.18s ease;
+      user-select:none;
+    }
+    .pill:hover{transform: translateY(-1px); color: var(--text)}
+    .btn{
+      border:0;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor:pointer;
+      transition: .18s ease;
+      user-select:none;
+    }
+    .btn.primary{
+      background: linear-gradient(135deg, rgba(124,58,237,1), rgba(34,197,94,1));
+      color: #061018;
+      box-shadow: 0 18px 50px rgba(124,58,237,.22);
+    }
+    .btn.primary:hover{transform: translateY(-1px)}
+    .btn.ghost{
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.12);
+    }
+    .btn.ghost:hover{transform: translateY(-1px)}
+    .iconbtn{
+      width:42px;height:42px;border-radius:14px;
+      display:grid; place-items:center;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+      transition:.18s ease;
+      position:relative;
+    }
+    .iconbtn:hover{transform: translateY(-1px)}
+    .badge{
+      position:absolute;
+      top:-6px; right:-6px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: rgba(239,68,68,1);
+      color:#fff;
+      font-size: 11px;
+      display:grid; place-items:center;
+      border: 2px solid rgba(5,7,19,.9);
+    }
+
+    /* HERO */
+    .hero{
+      padding: 28px 0 10px;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 16px;
+      align-items:stretch;
+    }
+    .heroCard{
+      border-radius: var(--r2);
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      padding: 22px;
+      overflow:hidden;
+      position:relative;
+    }
+    .heroCard:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background:
+        radial-gradient(700px 260px at 20% 10%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(650px 260px at 85% 40%, rgba(34,197,94,.20), transparent 60%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .heroCard > *{position:relative}
+    .kicker{
+      display:inline-flex;
+      gap:8px; align-items:center;
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.04);
+      color: var(--muted);
+      font-size: 12px;
+      width: fit-content;
+    }
+    .hero h1{
+      margin: 12px 0 8px;
+      font-size: 34px;
+      line-height: 1.15;
+      letter-spacing: -0.4px;
+    }
+    .hero p{
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.7;
+      max-width: 56ch;
+    }
+    .heroActions{display:flex; gap:10px; flex-wrap:wrap}
+    .miniStats{
+      display:grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      height:100%;
+    }
+    .stat{
+      border-radius: var(--r2);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 16px;
+      position:relative;
+      overflow:hidden;
+    }
+    .stat:before{
+      content:"";
+      position:absolute; inset:-2px;
+      background: radial-gradient(420px 180px at 20% 20%, rgba(124,58,237,.20), transparent 55%);
+      opacity:.9;
+      pointer-events:none;
+    }
+    .stat > *{position:relative}
+    .stat b{display:block; font-size: 18px}
+    .stat span{display:block; margin-top:6px; color: var(--muted2); font-size: 12px; line-height:1.5}
+
+    /* SECTION */
+    .section{padding: 16px 0 32px}
+    .secHead{
+      display:flex; align-items:flex-end; justify-content:space-between;
+      gap:12px; margin: 10px 0 14px;
+    }
+    .secHead h2{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: -.2px;
+    }
+    .secHead p{
+      margin:0;
+      color: var(--muted2);
+      font-size: 13px;
+    }
+
+    /* GRID PRODUCTS */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .card{
+      border-radius: var(--r2);
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      overflow:hidden;
+      transition: .18s ease;
+      cursor:pointer;
+      min-height: 320px;
+      display:flex; flex-direction:column;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(255,255,255,.18)}
+    .thumb{
+      height: 160px;
+      background:
+        radial-gradient(500px 220px at 20% 30%, rgba(124,58,237,.30), transparent 60%),
+        radial-gradient(500px 220px at 90% 40%, rgba(34,197,94,.18), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      position:relative;
+    }
+    .tag{
+      position:absolute;
+      top: 12px; left: 12px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(0,0,0,.35);
+      border: 1px solid rgba(255,255,255,.14);
+      font-size: 12px;
+      color: var(--muted);
+      backdrop-filter: var(--glass);
+    }
+    .cardBody{
+      padding: 14px;
+      display:flex; flex-direction:column;
+      gap: 10px;
+      flex:1;
+    }
+    .title{
+      font-weight: 800;
+      letter-spacing: -.2px;
+      line-height:1.3;
+    }
+    .meta{
+      display:flex; gap:10px; flex-wrap:wrap;
+      color: var(--muted2);
+      font-size: 12px;
+    }
+    .priceRow{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      margin-top:auto;
+    }
+    .price{
+      font-weight: 900;
+      letter-spacing: -.2px;
+    }
+    .small{
+      font-size: 12px;
+      color: var(--muted2);
+    }
+
+    /* MODAL */
+    .overlay{
+      position:fixed; inset:0;
+      background: rgba(0,0,0,.6);
+      display:none;
+      align-items:center;
+      justify-content:center;
+      padding: 18px;
+      z-index: 90;
+    }
+    .overlay.show{display:flex}
+    .modal{
+      width: min(980px, 100%);
+      border-radius: 22px;
+      background: rgba(10,14,26,.82);
+      border: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: var(--glass);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .modalHead{
+      display:flex; align-items:center; justify-content:space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+    }
+    .modalHead b{font-size: 14px}
+    .close{
+      width:42px;height:42px;border-radius:14px;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.12);
+      cursor:pointer;
+    }
+    .modalBody{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .modalLeft{
+      padding: 16px;
+      border-right: 1px solid rgba(255,255,255,.10);
+    }
+    .bigThumb{
+      height: 320px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+      background:
+        radial-gradient(700px 280px at 20% 30%, rgba(124,58,237,.35), transparent 60%),
+        radial-gradient(700px 280px at 90% 40%, rgba(34,197,94,.22), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      position:relative;
+      overflow:hidden;
+    }
+    .modalRight{
+      padding: 16px;
+      display:flex; flex-direction:column; gap: 10px;
+    }
+    .modalRight h3{
+      margin:0;
+      font-size: 18px;
+      letter-spacing: -.2px;
+      line-height:1.25;
+    }
+    .desc{
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    .divider{
+      height:1px;
+      background: rgba(255,255,255,.10);
+      margin: 8px 0;
+    }
+    .kv{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .kv .k{
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .kv .k b{color: var(--text)}
+    .modalActions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      margin-top:auto;
+    }
+
+    /* DRAWER CART */
+    .drawer{
+      position:fixed;
+      top:0; right:-520px;
+      width: min(520px, 100%);
+      height:100%;
+      background: rgba(10,14,26,.88);
+      border-left: 1px solid rgba(255,255,255,.12);
+      backdrop-filter: var(--glass);
+      z-index: 95;
+      transition: .22s ease;
+      box-shadow: var(--shadow);
+      display:flex; flex-direction:column;
+    }
+    .drawer.show{right:0}
+    .drawerHead{
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255,255,255,.10);
+      display:flex; align-items:center; justify-content:space-between;
+    }
+    .drawerHead b{font-size: 14px}
+    .drawerBody{
+      padding: 14px 16px;
+      overflow:auto;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap: 12px;
+    }
+    .cartItem{
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      display:grid;
+      grid-template-columns: 64px 1fr auto;
+      gap: 10px;
+      align-items:center;
+    }
+    .cartThumb{
+      width:64px;height:64px;border-radius: 16px;
+      background:
+        radial-gradient(280px 120px at 20% 30%, rgba(124,58,237,.30), transparent 60%),
+        radial-gradient(280px 120px at 90% 40%, rgba(34,197,94,.20), transparent 60%),
+        linear-gradient(135deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .cartItem .name{font-weight:800; font-size: 13px; line-height:1.25}
+    .cartItem .sub{color: var(--muted2); font-size: 12px; margin-top:4px}
+    .qty{
+      display:flex; gap:8px; align-items:center;
+      justify-content:flex-end;
+    }
+    .qty button{
+      width:34px;height:34px;border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+      color: var(--text);
+      cursor:pointer;
+    }
+    .qty span{min-width: 20px; text-align:center; font-weight:800}
+    .drawerFoot{
+      padding: 14px 16px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      display:flex; flex-direction:column; gap:10px;
+    }
+    .totalRow{
+      display:flex; align-items:center; justify-content:space-between;
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .totalRow b{color: var(--text); font-size: 15px}
+
+    /* AUTH */
+    .toast{
+      position: fixed;
+      left: 18px;
+      bottom: 18px;
+      z-index: 120;
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(10,14,26,.92);
+      border: 1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      color: var(--muted);
+      font-size: 13px;
+      max-width: 520px;
+      display:none;
+    }
+    .toast.show{display:block}
+
+    /* DASHBOARD */
+    .dash{
+      padding: 18px 0 30px;
+      display:none;
+    }
+    .dash.show{display:block}
+    .dashGrid{
+      display:grid;
+      grid-template-columns: 300px 1fr;
+      gap: 14px;
+      align-items:start;
+    }
+    .side{
+      border-radius: 22px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 14px;
+      position:sticky;
+      top: 90px;
+    }
+    .userBox{
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      display:flex;
+      flex-direction:column;
+      gap: 6px;
+    }
+    .userBox b{font-size: 14px}
+    .userBox span{font-size: 12px; color: var(--muted2)}
+    .menu{
+      margin-top: 12px;
+      display:flex;
+      flex-direction:column;
+      gap: 8px;
+    }
+    .menu a{
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      color: var(--muted);
+      font-size: 13px;
+      transition:.18s ease;
+      cursor:pointer;
+    }
+    .menu a.active, .menu a:hover{
+      background: rgba(255,255,255,.06);
+      border-color: rgba(255,255,255,.14);
+      color: var(--text);
+    }
+    .main{
+      border-radius: 22px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 14px;
+      min-height: 520px;
+    }
+    .panel{
+      border-radius: 18px;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      padding: 14px;
+    }
+    .table{
+      width:100%;
+      border-collapse: collapse;
+      overflow:hidden;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,.10);
+    }
+    .table th, .table td{
+      padding: 12px 12px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      text-align:left;
+      font-size: 13px;
+    }
+    .table th{color: var(--muted); font-weight:800}
+    .table td{color: var(--text)}
+    .table tr:last-child td{border-bottom:0}
+    .status{
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      font-size: 12px;
+      color: var(--muted);
+      width: fit-content;
+    }
+    .status.ok{border-color: rgba(34,197,94,.25)}
+    .status.warn{border-color: rgba(245,158,11,.25)}
+    .status.bad{border-color: rgba(239,68,68,.25)}
+
+    /* FOOTER */
+    footer{
+      padding: 26px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      color: var(--muted2);
+      font-size: 13px;
+    }
+    .footGrid{
+      display:grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 14px;
+    }
+    .footGrid a{color: var(--muted)}
+    .footGrid a:hover{color: var(--text)}
+
+    /* MOBILE */
+    .hamburger{display:none}
+    .mNav{display:none}
+    @media (max-width: 980px){
+      .heroGrid{grid-template-columns: 1fr}
+      .miniStats{grid-template-columns: repeat(2, 1fr)}
+      .grid{grid-template-columns: repeat(2, 1fr)}
+      .dashGrid{grid-template-columns: 1fr}
+      .side{position:relative; top:0}
+      .modalBody{grid-template-columns: 1fr}
+      .modalLeft{border-right:0; border-bottom: 1px solid rgba(255,255,255,.10)}
+      .search{display:none}
+      .navlinks{display:none}
+      .hamburger{display:grid}
+      .mNav{
+        display:none;
+        border-top: 1px solid rgba(255,255,255,.10);
+        padding: 12px 0;
+      }
+      .mNav.show{display:block}
+      .mNav .wrap{
+        display:flex;
+        flex-direction:column;
+        gap: 10px;
+      }
+      .mNav a{
+        padding: 12px 12px;
+        border-radius: 16px;
+        background: rgba(255,255,255,.04);
+        border: 1px solid rgba(255,255,255,.10);
+        color: var(--muted);
+      }
+      .mNav a:hover{color: var(--text)}
+    }
+    @media (max-width: 520px){
+      .grid{grid-template-columns: 1fr}
+      .hero h1{font-size: 28px}
+      .brand{min-width:auto}
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAV -->
+  <header class="nav">
+    <div class="wrap">
+      <div class="bar">
+        <a class="brand" href="#" onclick="go('home'); return false;">
+          <div class="logo"></div>
+          <div class="t">
+            <b>Exmind Commerce</b>
+            <span>Marketplace by Exmind Digital</span>
+          </div>
+        </a>
+
+        <div class="search" title="Cari produk / layanan">
+          <span style="opacity:.8">🔎</span>
+          <input id="q" placeholder="Cari: template, website, jasa, produk UMKM..." />
+        </div>
+
+        <nav class="navlinks">
+          <a href="#" onclick="go('home'); return false;">Home</a>
+          <a href="#" onclick="go('catalog'); return false;">Katalog</a>
+          <a href="#" onclick="go('seller'); return false;">Seller</a>
+          <a href="#" onclick="go('admin'); return false;">Admin</a>
+        </nav>
+
+        <div class="row">
+          <button class="iconbtn hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+            ☰
+          </button>
+
+          <button class="iconbtn" onclick="toggleCart()" aria-label="Cart">
+            🛒
+            <span class="badge" id="cartCount">0</span>
+          </button>
+
+          <button class="btn ghost" id="authBtn" onclick="openAuth()">Login</button>
+          <button class="btn primary" id="dashBtn" onclick="go('dashboard')">Dashboard</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- MOBILE NAV -->
+    <div class="mNav" id="mNav">
+      <div class="wrap">
+        <a href="#" onclick="go('home'); closeMobileNav(); return false;">Home</a>
+        <a href="#" onclick="go('catalog'); closeMobileNav(); return false;">Katalog</a>
+        <a href="#" onclick="go('seller'); closeMobileNav(); return false;">Seller</a>
+        <a href="#" onclick="go('admin'); closeMobileNav(); return false;">Admin</a>
+        <a href="#" onclick="backToPlatform(); closeMobileNav(); return false;">← Kembali ke Exmind Digital</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO / HOME -->
+  <section class="hero" id="viewHome">
+    <div class="wrap">
+      <div class="heroGrid">
+        <div class="heroCard">
+          <div class="kicker">✨ Ekosistem Exmind • Marketplace resmi</div>
+          <h1>Belanja produk digital & layanan bisnis dalam satu platform.</h1>
+          <p>
+            Exmind Commerce adalah marketplace terintegrasi untuk kebutuhan UMKM, creator, dan bisnis:
+            template, website, jasa digital, tools, hingga produk lokal.
+          </p>
+          <div class="heroActions">
+            <button class="btn primary" onclick="go('catalog')">Jelajahi Katalog</button>
+            <button class="btn ghost" onclick="go('seller')">Jadi Seller</button>
+            <button class="btn ghost" onclick="backToPlatform()">← Kembali ke Exmind Digital</button>
+          </div>
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <span class="pill" onclick="setCategory('Digital Product')">Digital Product</span>
+            <span class="pill" onclick="setCategory('Service')">Service</span>
+            <span class="pill" onclick="setCategory('UMKM')">UMKM</span>
+            <span class="pill" onclick="setCategory('Business Tools')">Business Tools</span>
+          </div>
+        </div>
+
+        <div class="miniStats">
+          <div class="stat">
+            <b id="statProducts">0</b>
+            <span>Total produk & layanan aktif</span>
+          </div>
+          <div class="stat">
+            <b>SSO-style</b>
+            <span>Masuk dari Exmind Digital (token redirect)</span>
+          </div>
+          <div class="stat">
+            <b>Seller Center</b>
+            <span>Upload produk, atur stok, kelola order</span>
+          </div>
+          <div class="stat">
+            <b>Checkout</b>
+            <span>Cart + checkout UI siap integrasi payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section class="section" id="viewCatalog">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>Produk Populer</h2>
+          <p>Filter kategori, cari produk, lalu checkout.</p>
+        </div>
+        <div class="row">
+          <span class="pill" onclick="setCategory('All')">All</span>
+          <span class="pill" onclick="setCategory('Digital Product')">Digital</span>
+          <span class="pill" onclick="setCategory('Service')">Jasa</span>
+          <span class="pill" onclick="setCategory('UMKM')">UMKM</span>
+        </div>
+      </div>
+
+      <div class="grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- SELLER -->
+  <section class="section" id="viewSeller">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>Seller Center</h2>
+          <p>Mulai jual produk digital, jasa, atau produk UMKM.</p>
+        </div>
+      </div>
+
+      <div class="heroCard" style="padding:18px">
+        <div class="kicker">🚀 Seller onboarding</div>
+        <h1 style="font-size:22px; margin:10px 0 8px;">Bangun toko kamu di Exmind Commerce</h1>
+        <p style="max-width:70ch">
+          Kamu bisa upload produk, atur harga, stok, kategori, dan kelola order.
+          Untuk MVP ini, data masih tersimpan di browser (localStorage) agar cepat live.
+        </p>
+        <div class="heroActions">
+          <button class="btn primary" onclick="go('dashboard'); ensureAuth('seller')">Buka Seller Dashboard</button>
+          <button class="btn ghost" onclick="openAuth()">Login dulu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADMIN -->
+  <section class="section" id="viewAdmin">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>Admin Console</h2>
+          <p>Kelola produk, kategori, seller, dan order.</p>
+        </div>
+      </div>
+
+      <div class="heroCard" style="padding:18px">
+        <div class="kicker">🛡️ Admin</div>
+        <h1 style="font-size:22px; margin:10px 0 8px;">Kontrol marketplace dalam satu dashboard</h1>
+        <p style="max-width:70ch">
+          Untuk MVP, role admin bisa diaktifkan dari parameter token.
+          Nantinya bisa disambungkan ke backend (Supabase/Firebase/Laravel/Node).
+        </p>
+        <div class="heroActions">
+          <button class="btn primary" onclick="go('dashboard'); ensureAuth('admin')">Buka Admin Dashboard</button>
+          <button class="btn ghost" onclick="openAuth()">Login dulu</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section class="dash" id="viewDashboard">
+    <div class="wrap">
+      <div class="secHead">
+        <div>
+          <h2>Dashboard</h2>
+          <p id="dashSubtitle">Kelola akun, toko, dan transaksi.</p>
+        </div>
+        <div class="row">
+          <button class="btn ghost" onclick="backToPlatform()">← Exmind Digital</button>
+          <button class="btn ghost" onclick="logout()">Logout</button>
+        </div>
+      </div>
+
+      <div class="dashGrid">
+        <aside class="side">
+          <div class="userBox">
+            <b id="userName">Guest</b>
+            <span id="userRole">Role: -</span>
+            <span id="userEmail">-</span>
+          </div>
+
+          <div class="menu">
+            <a id="m_overview" class="active" onclick="dashTab('overview')">Overview</a>
+            <a id="m_products" onclick="dashTab('products')">Produk</a>
+            <a id="m_orders" onclick="dashTab('orders')">Orders</a>
+            <a id="m_users" onclick="dashTab('users')">Users</a>
+            <a id="m_settings" onclick="dashTab('settings')">Settings</a>
+          </div>
+        </aside>
+
+        <main class="main">
+          <div id="tab_overview" class="panel">
+            <b style="font-size:14px">Ringkasan</b>
+            <div class="divider"></div>
+            <div class="kv">
+              <div class="k"><b id="ov_products">0</b><br/>Produk aktif</div>
+              <div class="k"><b id="ov_orders">0</b><br/>Order masuk</div>
+              <div class="k"><b id="ov_revenue">Rp 0</b><br/>Estimasi omzet</div>
+              <div class="k"><b id="ov_role">-</b><br/>Role</div>
+            </div>
+            <div class="divider"></div>
+            <div class="small">
+              Catatan: Ini MVP. Semua data masih mock di localStorage supaya cepat live.
+            </div>
+          </div>
+
+          <div id="tab_products" class="panel hide">
+            <div class="row" style="justify-content:space-between; align-items:flex-end;">
+              <div class="col">
+                <b style="font-size:14px">Kelola Produk</b>
+                <span class="small">Tambah produk, edit harga, atur stok.</span>
+              </div>
+              <button class="btn primary" onclick="openAddProduct()">+ Tambah Produk</button>
+            </div>
+            <div class="divider"></div>
+            <div style="overflow:auto">
+              <table class="table" id="productTable"></table>
+            </div>
+          </div>
+
+          <div id="tab_orders" class="panel hide">
+            <b style="font-size:14px">Orders</b>
+            <div class="divider"></div>
+            <div style="overflow:auto">
+              <table class="table" id="orderTable"></table>
+            </div>
+          </div>
+
+          <div id="tab_users" class="panel hide">
+            <b style="font-size:14px">Users & Seller</b>
+            <div class="divider"></div>
+            <div style="overflow:auto">
+              <table class="table" id="userTable"></table>
+            </div>
+          </div>
+
+          <div id="tab_settings" class="panel hide">
+            <b style="font-size:14px">Settings</b>
+            <div class="divider"></div>
+
+            <div class="panel" style="margin-bottom:12px">
+              <b>SSO Redirect</b>
+              <div class="small" style="margin-top:6px">
+                Exmind Digital dapat mengirim token via query param:
+                <br/>
+                <span style="opacity:.85">?token=BASE64_JSON</span>
+              </div>
+              <div class="divider"></div>
+              <button class="btn ghost" onclick="copySSOExample()">Copy contoh link SSO</button>
+            </div>
+
+            <div class="panel">
+              <b>Reset Data (MVP)</b>
+              <div class="small" style="margin-top:6px">
+                Menghapus semua data mock (produk, cart, order).
+              </div>
+              <div class="divider"></div>
+              <button class="btn" style="background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.25); color:#fff"
+                onclick="resetAll()">Reset</button>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCT MODAL -->
+  <div class="overlay" id="modal">
+    <div class="modal">
+      <div class="modalHead">
+        <b>Detail Produk</b>
+        <button class="close" onclick="closeModal()">✕</button>
+      </div>
+      <div class="modalBody">
+        <div class="modalLeft">
+          <div class="bigThumb">
+            <div class="tag" id="mTag">Kategori</div>
+          </div>
+        </div>
+        <div class="modalRight">
+          <h3 id="mTitle">-</h3>
+          <div class="meta" id="mMeta"></div>
+          <div class="desc" id="mDesc"></div>
+
+          <div class="divider"></div>
+
+          <div class="kv">
+            <div class="k"><b id="mSeller">-</b><br/>Seller</div>
+            <div class="k"><b id="mStock">-</b><br/>Stok</div>
+          </div>
+
+          <div class="divider"></div>
+
+          <div class="row" style="justify-content:space-between">
+            <div>
+              <div class="small">Harga</div>
+              <div class="price" id="mPrice">Rp 0</div>
+            </div>
+            <div class="status ok" id="mStatus">Ready</div>
+          </div>
+
+          <div class="modalActions">
+            <button class="btn primary" onclick="addToCart(activeProductId)">Tambah ke Cart</button>
+            <button class="btn ghost" onclick="buyNow(activeProductId)">Checkout</button>
+          </div>
+
+          <div class="small" style="margin-top:6px">
+            Pembayaran bisa diintegrasikan ke AsPay / Midtrans / Xendit (fase berikutnya).
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CART DRAWER -->
+  <div class="drawer" id="drawer">
+    <div class="drawerHead">
+      <b>Cart</b>
+      <button class="close" onclick="toggleCart()">✕</button>
+    </div>
+
+    <div class="drawerBody" id="cartList"></div>
+
+    <div class="drawerFoot">
+      <div class="totalRow">
+        <span>Total</span>
+        <b id="cartTotal">Rp 0</b>
+      </div>
+      <button class="btn primary" onclick="checkout()">Checkout</button>
+      <button class="btn ghost" onclick="toggleCart()">Lanjut Belanja</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================
+      Exmind Commerce — MVP Marketplace (No backend)
+      - Products: seeded + localStorage
+      - Cart: localStorage
+      - Orders: localStorage
+      - SSO-style token: query ?token=BASE64(JSON)
+      ========================================================= */
+
+    const LS = {
+      products: "exmind_commerce_products_v1",
+      cart: "exmind_commerce_cart_v1",
+      orders: "exmind_commerce_orders_v1",
+      users: "exmind_commerce_v1",
+      session: "exmind_commerce_session_v1",
+      platformUrl: "exmind_commerce_platform_url_v1"
+    };
+
+    // === CONFIG: GANTI URL PLATFORM KAMU DI SINI ===
+    const DEFAULT_PLATFORM_URL = "https://commerce.exmind.co.id";
+
+    // seed products
+    const seedProducts = [
+      {
+        id: "P-1001",
+        name: "Template Website UMKM — Modern Landing",
+        category: "Digital Product",
+        price: 149000,
+        stock: 999,
+        rating: 4.8,
+        sold: 820,
+        seller: "WebsiteMu",
+        desc: "Template landing page modern untuk UMKM: responsive, cepat, dan siap di-deploy. Cocok untuk kuliner, fashion, jasa, dan toko online sederhana."
+      },
+      {
+        id: "P-1002",
+        name: "Jasa Pembuatan Website Company Profile",
+        category: "Service",
+        price: 2500000,
+        stock: 25,
+        rating: 4.9,
+        sold: 140,
+        seller: "Exmind Digital",
+        desc: "Paket pembuatan website company profile: desain premium, mobile-first, SEO basic, dan domain guidance. Cocok untuk startup, holding, dan UMKM."
+      },
+      {
+        id: "P-1003",
+        name: "Paket Branding UMKM (Logo + Kit)",
+        category: "Service",
+        price: 950000,
+        stock: 60,
+        rating: 4.7,
+        sold: 210,
+        seller: "Exmind Digital",
+        desc: "Branding kit lengkap: logo, warna, typography, dan template posting sosial media. Output: AI, PDF, PNG, dan guideline singkat."
+      },
+      {
+        id: "P-1004",
+        name: "Undangan Digital (QR Code & Barcode)",
+        category: "Digital Product",
+        price: 78000,
+        stock: 120,
+        rating: 4.6,
+        sold: 560,
+        seller: "UndanganMu",
+        desc: "Template undangan digital modern untuk semua: responsive, cepat, dan siap di-deploy. Cocok untuk pribadi, umum dan wedding organizer."
+      },
+      {
+        id: "P-1005",
+        name: "Sistem Kasir & Pembukuan UMKM (Lite)",
+        category: "Business Tools",
+        price: 299000,
+        stock: 999,
+        rating: 4.5,
+        sold: 330,
+        seller: "Exmind Digital",
+        desc: "Tools kasir dan pembukuan sederhana untuk UMKM: transaksi, laporan harian, rekap bulanan, dan export data."
+      },
+      {
+        id: "P-1006",
+        name: "Jasa Iklan Meta Ads (1 Bulan)",
+        category: "Service",
+        price: 1750000,
+        stock: 40,
+        rating: 4.8,
+        sold: 95,
+        seller: "Exmind Digital",
+        desc: "Manajemen iklan Facebook/Instagram: setup pixel, audience, creative direction, optimasi mingguan, dan report KPI."
+      },
+      {
+        id: "P-1007",
+        name: "Template Pitch Deck Investor (Editable)",
+        category: "Digital Product",
+        price: 99000,
+        stock: 999,
+        rating: 4.7,
+        sold: 410,
+        seller: "Exmind Digital",
+        desc: "Pitch deck editable untuk startup: problem, solution, traction, business model, dan roadmap. Format: PPTX + Google Slides."
+      },
+      {
+        id: "P-1008",
+        name: "Aplikasi - Android & IOS",
+        category: "Sevice",
+        price: 45000,
+        stock: 200,
+        rating: 4.6,
+        sold: 610,
+        seller: "Exmind Digital",
+        desc: "Aplikasi siap pakai dan sudah di deploy di platform Android maupun IOS."
+      }
+    ];
+
+    let activeCategory = "All";
+    let activeProductId = null;
+
+    // --- Utils ---
+    const rupiah = (n) => "Rp " + (n || 0).toLocaleString("id-ID");
+    const nowId = () => "ORD-" + Math.floor(Date.now()/1000) + "-" + Math.floor(Math.random()*900+100);
+
+    function toast(msg){
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(()=> t.classList.remove("show"), 2400);
+    }
+
+    function getJSON(key, fallback){
+      try{
+        const raw = localStorage.getItem(key);
+        if(!raw) return fallback;
+        return JSON.parse(raw);
+      }catch(e){
+        return fallback;
+      }
+    }
+    function setJSON(key, value){
+      localStorage.setItem(key, JSON.stringify(value));
+    }
+
+    // --- Init ---
+    function init(){
+      // platform url
+      if(!localStorage.getItem(LS.platformUrl)){
+        localStorage.setItem(LS.platformUrl, DEFAULT_PLATFORM_URL);
+      }
+
+      // products
+      const p = getJSON(LS.products, null);
+      if(!p || !Array.isArray(p) || p.length < 4){
+        setJSON(LS.products, seedProducts);
+      }
+
+      // users seed
+      const users = getJSON(LS.users, null);
+      if(!users || !Array.isArray(users) || users.length < 2){
+        setJSON(LS.users, [
+          { id:"U-1", name:"Admin Exmind", email:"admin@exmind.co.id", role:"admin" },
+          { id:"U-2", name:"Seller Demo", email:"seller@exmind.co.id", role:"seller" },
+          { id:"U-3", name:"User Demo", email:"user@exmind.co.id", role:"user" }
+        ]);
+      }
+
+      // cart seed
+      if(!localStorage.getItem(LS.cart)){
+        setJSON(LS.cart, []);
+      }
+
+      // orders seed
+      if(!localStorage.getItem(LS.orders)){
+        setJSON(LS.orders, []);
+      }
+
+      // SSO token parse
+      tryConsumeToken();
+
+      // wire search
+      const q = document.getElementById("q");
+      q.addEventListener("input", () => renderProducts());
+
+      // render
+      renderProducts();
+      renderCart();
+      syncAuthUI();
+      go("home");
+
+      // stats
+      document.getElementById("statProducts").textContent = getProducts().length;
+    }
+
+    // --- SSO Token ---
+    // token format: base64(JSON)
+    // JSON: { name, email, role, platformUrl }
+    function tryConsumeToken(){
+      const url = new URL(window.location.href);
+      const token = url.searchParams.get("token");
+      if(!token) return;
+
+      try{
+        const json = atob(token);
+        const data = JSON.parse(json);
+
+        if(data.platformUrl){
+          localStorage.setItem(LS.platformUrl, data.platformUrl);
+        }
+
+        const session = {
+          id: "S-" + Date.now(),
+          name: data.name || "Exmind User",
+          email: data.email || "user@exmind.co.id",
+          role: data.role || "user",
+          from: "exmind_digital",
+          ts: Date.now()
+        };
+        setJSON(LS.session, session);
+
+        // clean url
+        url.searchParams.delete("token");
+        window.history.replaceState({}, "", url.toString());
+
+        toast("SSO sukses. Selamat datang, " + session.name + "!");
+      }catch(e){
+        toast("Token SSO tidak valid.");
+      }
+    }
+
+    // --- Navigation ---
+    function showView(id){
+      const views = ["viewHome","viewCatalog","viewSeller","viewAdmin","viewDashboard"];
+      views.forEach(v => document.getElementById(v).style.display = "none");
+      document.getElementById(id).style.display = "block";
+      window.scrollTo({top:0, behavior:"smooth"});
+    }
+
+    function go(route){
+      if(route === "home"){ showView("viewHome"); return; }
+      if(route === "catalog"){ showView("viewCatalog"); return; }
+      if(route === "seller"){ showView("viewSeller"); return; }
+      if(route === "admin"){ showView("viewAdmin"); return; }
+      if(route === "dashboard"){
+        if(!getSession()){
+          toast("Login dulu untuk membuka dashboard.");
+          openAuth();
+          return;
+        }
+        showView("viewDashboard");
+        renderDashboard();
+        return;
+      }
+    }
+
+    function toggleMobileNav(){
+      document.getElementById("mNav").classList.toggle("show");
+    }
+    function closeMobileNav(){
+      document.getElementById("mNav").classList.remove("show");
+    }
+
+    // --- Products ---
+    function getProducts(){
+      return getJSON(LS.products, seedProducts);
+    }
+
+    function setCategory(cat){
+      activeCategory = cat;
+      go("catalog");
+      renderProducts();
+    }
+
+    function renderProducts(){
+      const grid = document.getElementById("productGrid");
+      const q = (document.getElementById("q").value || "").toLowerCase().trim();
+
+      let products = getProducts();
+
+      if(activeCategory !== "All"){
+        products = products.filter(p => p.category === activeCategory);
+      }
+
+      if(q){
+        products = products.filter(p =>
+          (p.name||"").toLowerCase().includes(q) ||
+          (p.category||"").toLowerCase().includes(q) ||
+          (p.seller||"").toLowerCase().includes(q)
+        );
+      }
+
+      grid.innerHTML = "";
+
+      if(products.length === 0){
+        grid.innerHTML = `
+          <div class="heroCard" style="grid-column: 1 / -1; padding:18px">
+            <b>Tidak ada produk</b>
+            <div class="small" style="margin-top:6px">Coba kata kunci lain atau ubah kategori.</div>
+          </div>
+        `;
+        return;
+      }
+
+      products.forEach(p => {
+        const el = document.createElement("div");
+        el.className = "card";
+        el.onclick = () => openProduct(p.id);
+
+        el.innerHTML = `
+          <div class="thumb">
+            <div class="tag">${escapeHtml(p.category)}</div>
+          </div>
+          <div class="cardBody">
+            <div class="title">${escapeHtml(p.name)}</div>
+            <div class="meta">
+              <span>⭐ ${p.rating}</span>
+              <span>•</span>
+              <span>${p.sold} sold</span>
+              <span>•</span>
+              <span>${escapeHtml(p.seller)}</span>
+            </div>
+            <div class="priceRow">
+              <div>
+                <div class="small">Harga</div>
+                <div class="price">${rupiah(p.price)}</div>
+              </div>
+              <button class="btn ghost" onclick="event.stopPropagation(); addToCart('${p.id}')">+ Cart</button>
+            </div>
+          </div>
+        `;
+        grid.appendChild(el);
+      });
+    }
+
+    function openProduct(id){
+      const p = getProducts().find(x => x.id === id);
+      if(!p) return;
+
+      activeProductId = id;
+
+      document.getElementById("mTag").textContent = p.category;
+      document.getElementById("mTitle").textContent = p.name;
+      document.getElementById("mDesc").textContent = p.desc;
+      document.getElementById("mSeller").textContent = p.seller;
+      document.getElementById("mStock").textContent = p.stock;
+      document.getElementById("mPrice").textContent = rupiah(p.price);
+
+      document.getElementById("mMeta").innerHTML = `
+        <span>⭐ ${p.rating}</span>
+        <span>•</span>
+        <span>${p.sold} sold</span>
+        <span>•</span>
+        <span>${p.id}</span>
+      `;
+
+      const status = document.getElementById("mStatus");
+      if(p.stock <= 0){
+        status.textContent = "Habis";
+        status.className = "status bad";
+      }else if(p.stock < 10){
+        status.textContent = "Stok menipis";
+        status.className = "status warn";
+      }else{
+        status.textContent = "Ready";
+        status.className = "status ok";
+      }
+
+      document.getElementById("modal").classList.add("show");
+    }
+
+    function closeModal(){
+      document.getElementById("modal").classList.remove("show");
+    }
+
+    // --- Cart ---
+    function getCart(){
+      return getJSON(LS.cart, []);
+    }
+    function setCart(items){
+      setJSON(LS.cart, items);
+      renderCart();
+    }
+
+    function addToCart(productId){
+      const p = getProducts().find(x => x.id === productId);
+      if(!p) return;
+
+      const cart = getCart();
+      const found = cart.find(i => i.id === productId);
+
+      if(found){
+        found.qty += 1;
+      }else{
+        cart.push({ id: productId, qty: 1 });
+      }
+      setCart(cart);
+      toast("Ditambahkan ke cart: " + p.name);
+    }
+
+    function incQty(id){
+      const cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if(!item) return;
+      item.qty += 1;
+      setCart(cart);
+    }
+    function decQty(id){
+      let cart = getCart();
+      const item = cart.find(i => i.id === id);
+      if(!item) return;
+      item.qty -= 1;
+      if(item.qty <= 0){
+        cart = cart.filter(x => x.id !== id);
+      }
+      setCart(cart);
+    }
+
+    function renderCart(){
+      const cart = getCart();
+      const products = getProducts();
+      const list = document.getElementById("cartList");
+
+      document.getElementById("cartCount").textContent = cart.reduce((a,b)=>a+b.qty,0);
+
+      list.innerHTML = "";
+
+      if(cart.length === 0){
+        list.innerHTML = `
+          <div class="panel">
+            <b>Cart kosong</b>
+            <div class="small" style="margin-top:6px">Tambahkan produk dari katalog.</div>
+          </div>
+        `;
+        document.getElementById("cartTotal").textContent = rupiah(0);
+        return;
+      }
+
+      let total = 0;
+
+      cart.forEach(ci => {
+        const p = products.find(x => x.id === ci.id);
+        if(!p) return;
+
+        total += p.price * ci.qty;
+
+        const el = document.createElement("div");
+        el.className = "cartItem";
+        el.innerHTML = `
+          <div class="cartThumb"></div>
+          <div>
+            <div class="name">${escapeHtml(p.name)}</div>
+            <div class="sub">${escapeHtml(p.category)} • ${rupiah(p.price)}</div>
+          </div>
+          <div class="qty">
+            <button onclick="decQty('${p.id}')">−</button>
+            <span>${ci.qty}</span>
+            <button onclick="incQty('${p.id}')">+</button>
+          </div>
+        `;
+        list.appendChild(el);
+      });
+
+      document.getElementById("cartTotal").textContent = rupiah(total);
+    }
+
+    function toggleCart(){
+      document.getElementById("drawer").classList.toggle("show");
+    }
+
+    function buyNow(id){
+      addToCart(id);
+      closeModal();
+      toggleCart();
+    }
+
+    // --- Checkout / Orders ---
+    function getOrders(){
+      return getJSON(LS.orders, []);
+    }
+
+    function checkout(){
+      const cart = getCart();
+      if(cart.length === 0){
+        toast("Cart masih kosong.");
+        return;
+      }
+
+      const session = getSession();
+      if(!session){
+        toast("Login dulu untuk checkout.");
+        openAuth();
+        return;
+      }
+
+      const products = getProducts();
+      let total = 0;
+      const items = cart.map(ci => {
+        const p = products.find(x => x.id === ci.id);
+        if(!p) return null;
+        total += p.price * ci.qty;
+        return { id:p.id, name:p.name, price:p.price, qty:ci.qty, seller:p.seller };
+      }).filter(Boolean);
+
+      const order = {
+        id: nowId(),
+        ts: Date.now(),
+        buyer: { name: session.name, email: session.email },
+        items,
+        total,
+        status: "pending"
+      };
+
+      const orders = getOrders();
+      orders.unshift(order);
+      setJSON(LS.orders, orders);
+
+      // clear cart
+      setCart([]);
+
+      toast("Checkout berhasil. Order dibuat: " + order.id);
+      toggleCart();
+      go("dashboard");
+      dashTab("orders");
+    }
+
+    // --- Auth ---
+    function getSession(){
+      return getJSON(LS.session, null);
+    }
+
+    function syncAuthUI(){
+      const s = getSession();
+      const authBtn = document.getElementById("authBtn");
+      const dashBtn = document.getElementById("dashBtn");
+
+      if(!s){
+        authBtn.textContent = "Login";
+        dashBtn.classList.add("hide");
+        return;
+      }
+
+      authBtn.textContent = s.name.split(" ")[0];
+      dashBtn.classList.remove("hide");
+    }
+
+    function openAuth(){
+      // simple prompt login (MVP)
+      const email = prompt("Login Exmind Commerce (MVP)\n\nMasukkan email:\n- admin@exmind.co.id\n- seller@exmind.co.id\n- user@exmind.co.id", "user@exmind.co.id");
+      if(!email) return;
+
+      const users = getJSON(LS.users, []);
+      const u = users.find(x => x.email.toLowerCase() === email.toLowerCase());
+
+      if(!u){
+        toast("User tidak ditemukan (MVP).");
+        return;
+      }
+
+      const session = {
+        id: "S-" + Date.now(),
+        name: u.name,
+        email: u.email,
+        role: u.role,
+        from: "direct_login",
+        ts: Date.now()
+      };
+
+      setJSON(LS.session, session);
+      toast("Login sukses: " + u.name);
+      syncAuthUI();
+    }
+
+    function ensureAuth(role){
+      const s = getSession();
+      if(!s){
+        openAuth();
+        return;
+      }
+      if(role && s.role !== role && s.role !== "admin"){
+        toast("Akses ditolak. Role kamu: " + s.role);
+      }
+    }
+
+    function logout(){
+      localStorage.removeItem(LS.session);
+      toast("Logout berhasil.");
+      syncAuthUI();
+      go("home");
+    }
+
+    // --- Dashboard ---
+    function dashTab(tab){
+      const tabs = ["overview","products","orders","users","settings"];
+      tabs.forEach(t=>{
+        document.getElementById("tab_"+t).classList.add("hide");
+        document.getElementById("m_"+t).classList.remove("active");
+      });
+      document.getElementById("tab_"+tab).classList.remove("hide");
+      document.getElementById("m_"+tab).classList.add("active");
+    }
+
+    function renderDashboard(){
+      const s = getSession();
+      if(!s) return;
+
+      document.getElementById("userName").textContent = s.name;
+      document.getElementById("userRole").textContent = "Role: " + s.role.toUpperCase();
+      document.getElementById("userEmail").textContent = s.email;
+
+      document.getElementById("ov_role").textContent = s.role.toUpperCase();
+
+      const products = getProducts();
+      const orders = getOrders();
+
+      document.getElementById("ov_products").textContent = products.length;
+      document.getElementById("ov_orders").textContent = orders.length;
+      document.getElementById("ov_revenue").textContent = rupiah(orders.reduce((a,b)=>a+(b.total||0),0));
+
+      // subtitle
+      const sub = document.getElementById("dashSubtitle");
+      if(s.role === "admin"){
+        sub.textContent = "Admin mode: kelola produk, users, dan order.";
+      }else if(s.role === "seller"){
+        sub.textContent = "Seller mode: kelola produk dan order.";
+      }else{
+        sub.textContent = "User mode: pantau order dan akun.";
+      }
+
+      // restrict menu
+      const mUsers = document.getElementById("m_users");
+      if(s.role !== "admin"){
+        mUsers.classList.add("hide");
+      }else{
+        mUsers.classList.remove("hide");
+      }
+
+      renderProductTable();
+      renderOrderTable();
+      renderUserTable();
+      dashTab("overview");
+    }
+
+    function renderProductTable(){
+      const s = getSession();
+      const products = getProducts();
+      const table = document.getElementById("productTable");
+
+      let rows = products;
+
+      // seller can only see own products
+      if(s.role === "seller"){
+        rows = products.filter(p => (p.seller||"").toLowerCase().includes("seller") || p.seller === s.name);
+      }
+
+      table.innerHTML = `
+        <tr>
+          <th>ID</th>
+          <th>Nama</th>
+          <th>Kategori</th>
+          <th>Harga</th>
+          <th>Stok</th>
+          <th>Seller</th>
+          <th>Aksi</th>
+        </tr>
+        ${rows.map(p=>`
+          <tr>
+            <td>${p.id}</td>
+            <td>${escapeHtml(p.name)}</td>
+            <td>${escapeHtml(p.category)}</td>
+            <td>${rupiah(p.price)}</td>
+            <td>${p.stock}</td>
+            <td>${escapeHtml(p.seller)}</td>
+            <td>
+              <button class="pill" onclick="editProduct('${p.id}')">Edit</button>
+              <button class="pill" onclick="deleteProduct('${p.id}')" style="border-color: rgba(239,68,68,.25)">Hapus</button>
+            </td>
+          </tr>
+        `).join("")}
+      `;
+    }
+
+    function renderOrderTable(){
+      const orders = getOrders();
+      const table = document.getElementById("orderTable");
+
+      table.innerHTML = `
+        <tr>
+          <th>Order ID</th>
+          <th>Pembeli</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Waktu</th>
+          <th>Aksi</th>
+        </tr>
+        ${orders.map(o=>`
+          <tr>
+            <td>${o.id}</td>
+            <td>${escapeHtml(o.buyer?.name || "-")}</td>
+            <td>${rupiah(o.total)}</td>
+            <td>
+              <span class="status ${o.status==='paid'?'ok':(o.status==='cancelled'?'bad':'warn')}">
+                ${o.status}
+              </span>
+            </td>
+            <td>${new Date(o.ts).toLocaleString("id-ID")}</td>
+            <td>
+              <button class="pill" onclick="orderStatus('${o.id}','paid')">Paid</button>
+              <button class="pill" onclick="orderStatus('${o.id}','pending')">Pending</button>
+              <button class="pill" onclick="orderStatus('${o.id}','cancelled')" style="border-color: rgba(239,68,68,.25)">Cancel</button>
+            </td>
+          </tr>
+        `).join("")}
+      `;
+    }
+
+    function renderUserTable(){
+      const s = getSession();
+      const table = document.getElementById("userTable");
+      if(!s || s.role !== "admin"){
+        table.innerHTML = `
+          <tr><th>Info</th></tr>
+          <tr><td>Hanya admin yang bisa melihat data users.</td></tr>
+        `;
+        return;
+      }
+
+      const users = getJSON(LS.users, []);
+      table.innerHTML = `
+        <tr>
+          <th>ID</th>
+          <th>Nama</th>
+          <th>Email</th>
+          <th>Role</th>
+        </tr>
+        ${users.map(u=>`
+          <tr>
+            <td>${u.id}</td>
+            <td>${escapeHtml(u.name)}</td>
+            <td>${escapeHtml(u.email)}</td>
+            <td>${escapeHtml(u.role)}</td>
+          </tr>
+        `).join("")}
+      `;
+    }
+
+    function openAddProduct(){
+      const s = getSession();
+      if(!s){ toast("Login dulu."); return; }
+      if(!(s.role === "admin" || s.role === "seller")){
+        toast("Hanya seller/admin bisa menambah produk.");
+        return;
+      }
+
+      const name = prompt("Nama produk:", "Produk Baru");
+      if(!name) return;
+
+      const category = prompt("Kategori (Digital Product / Service / UMKM / Business Tools):", "Digital Product") || "Digital Product";
+      const price = parseInt(prompt("Harga (angka):", "99000") || "0", 10);
+      const stock = parseInt(prompt("Stok:", "100") || "0", 10);
+
+      const products = getProducts();
+      const p = {
+        id: "P-" + Math.floor(Math.random()*9000+1000),
+        name,
+        category,
+        price: isNaN(price)?0:price,
+        stock: isNaN(stock)?0:stock,
+        rating: 5.0,
+        sold: 0,
+        seller: s.role === "seller" ? s.name : "Exmind Admin",
+        desc: "Deskripsi produk belum diisi."
+      };
+
+      products.unshift(p);
+      setJSON(LS.products, products);
+      toast("Produk ditambahkan.");
+      renderProducts();
+      renderProductTable();
+      document.getElementById("statProducts").textContent = getProducts().length;
+    }
+
+    function editProduct(id){
+      const products = getProducts();
+      const p = products.find(x => x.id === id);
+      if(!p) return;
+
+      const name = prompt("Edit nama:", p.name);
+      if(!name) return;
+
+      const price = parseInt(prompt("Edit harga:", String(p.price)) || String(p.price), 10);
+      const stock = parseInt(prompt("Edit stok:", String(p.stock)) || String(p.stock), 10);
+
+      p.name = name;
+      p.price = isNaN(price)?p.price:price;
+      p.stock = isNaN(stock)?p.stock:stock;
+
+      setJSON(LS.products, products);
+      toast("Produk diperbarui.");
+      renderProducts();
+      renderProductTable();
+    }
+
+    function deleteProduct(id){
+      const ok = confirm("Hapus produk " + id + "?");
+      if(!ok) return;
+
+      let products = getProducts();
+      products = products.filter(x => x.id !== id);
+      setJSON(LS.products, products);
+
+      toast("Produk dihapus.");
+      renderProducts();
+      renderProductTable();
+      document.getElementById("statProducts").textContent = getProducts().length;
+    }
+
+    function orderStatus(orderId, status){
+      const orders = getOrders();
+      const o = orders.find(x => x.id === orderId);
+      if(!o) return;
+      o.status = status;
+      setJSON(LS.orders, orders);
+      toast("Order " + orderId + " -> " + status);
+      renderOrderTable();
+    }
+
+    function copySSOExample(){
+      const platformUrl = localStorage.getItem(LS.platformUrl) || DEFAULT_PLATFORM_URL;
+
+      const token = btoa(JSON.stringify({
+        name: "Mr Gozal",
+        email: "gozal@exmind.co.id",
+        role: "admin",
+        platformUrl
+      }));
+
+      const link = window.location.origin + "/?token=" + encodeURIComponent(token);
+      navigator.clipboard.writeText(link);
+      toast("Contoh link SSO sudah di-copy.");
+    }
+
+    function resetAll(){
+      const ok = confirm("Reset semua data Exmind Commerce (MVP)?");
+      if(!ok) return;
+
+      localStorage.removeItem(LS.products);
+      localStorage.removeItem(LS.cart);
+      localStorage.removeItem(LS.orders);
+      localStorage.removeItem(LS.users);
+      localStorage.removeItem(LS.session);
+
+      toast("Data direset.");
+      init();
+    }
+
+    function backToPlatform(){
+      const url = localStorage.getItem(LS.platformUrl) || DEFAULT_PLATFORM_URL;
+      window.location.href = url;
+    }
+
+    function escapeHtml(str){
+      return String(str || "")
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    // close modal on outside click
+    document.addEventListener("click", (e)=>{
+      const modal = document.getElementById("modal");
+      if(modal.classList.contains("show") && e.target === modal){
+        closeModal();
+      }
+    });
+
+    // boot
+    init();
+  </script>
+
+  <footer>
+    <div class="wrap">
+      <div class="footGrid">
+        <div>
+          <div class="row" style="gap:10px">
+            <div class="logo" style="width:34px;height:34px;border-radius:12px"></div>
+            <div class="col" style="gap:4px">
+              <b>Exmind Commerce</b>
+              <span class="small">Marketplace by Exmind Digital</span>
+            </div>
+          </div>
+          <p style="margin:10px 0 0; color:var(--muted2); line-height:1.7">
+            Marketplace MVP untuk ekosistem Exmind: produk digital, layanan bisnis, dan UMKM.
+            Siap diintegrasikan ke payment gateway, backend, dan SSO real.
+          </p>
+        </div>
+
+        <div>
+          <b>Menu</b>
+          <div class="col" style="margin-top:10px">
+            <a href="#" onclick="go('catalog'); return false;">Katalog</a>
+            <a href="#" onclick="go('seller'); return false;">Seller Center</a>
+            <a href="#" onclick="go('admin'); return false;">Admin Console</a>
+            <a href="#" onclick="go('dashboard'); return false;">Dashboard</a>
+          </div>
+        </div>
+
+        <div>
+          <b>Ekosistem</b>
+          <div class="col" style="margin-top:10px">
+            <a href="#" onclick="backToPlatform(); return false;">Exmind Digital</a>
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind CRM</a>            
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind ERP</a>
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind Pay</a>
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind Account</a>
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind AI</a>            
+            <a href="#" onclick="toast('Fitur akan hadir di fase berikutnya.'); return false;">Exmind Cloud</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider" style="margin:18px 0"></div>
+      <div class="small">
+        © <span id="year"></span> Exmind Commerce — Powered by Exmind Digital.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
